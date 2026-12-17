@@ -1,0 +1,59 @@
+.hero {
+  padding-block: clamp(var(--space-6), 7vw, var(--space-8)) var(--space-6);
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    radial-gradient(circle at 1px 1px, var(--border) 1px, transparent 0) 0 0 / 22px 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(var(--space-6), 5vw, var(--space-8));
+}
+
+.hero-copy {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.hero-copy h1 {
+  font-size: var(--text-display);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  max-width: 14ch;
+}
+
+.hero-copy p {
+  max-width: 52ch;
+  font-size: var(--text-md);
+  color: var(--text-muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.hero-visual {
+  min-width: 0;
+}
+
+@media (max-width: 1024px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-copy h1 {
+    max-width: 18ch;
+  }
+}
+
+@media (max-width: 430px) {
+  .hero-actions .btn {
+    flex: 1 1 100%;
+  }
+}

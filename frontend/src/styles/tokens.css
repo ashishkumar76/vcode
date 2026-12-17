@@ -1,0 +1,135 @@
+/*
+  VCode design tokens
+  Light ("porcelain") is the default; dark ("night shift") via [data-theme="dark"].
+  Type: IBM Plex Sans for interface text, IBM Plex Mono for code and judge output.
+*/
+:root {
+  color-scheme: light;
+
+  /* Base palette */
+  --porcelain: #f5f6f8;
+  --paper: #ffffff;
+  --ink: #1b2233;
+  --slate: #5b6478;
+  --cobalt: #2f4bd8;
+  --verdict-green: #12805c;
+  --amber: #a86400;
+  --crimson: #c2364a;
+
+  /* Semantic */
+  --bg: var(--porcelain);
+  --surface: var(--paper);
+  --surface-2: #eef0f4;
+  --surface-3: #e4e7ee;
+  --text: var(--ink);
+  --text-muted: var(--slate);
+  --text-faint: #8a92a6;
+  --border: #dde1e9;
+  --border-strong: #c6ccd8;
+
+  --accent: var(--cobalt);
+  --accent-hover: #233bb5;
+  --accent-soft: #e8ecfd;
+  --accent-text: #ffffff;
+
+  --easy: var(--verdict-green);
+  --easy-soft: #e3f4ed;
+  --medium: var(--amber);
+  --medium-soft: #fbf0dc;
+  --hard: var(--crimson);
+  --hard-soft: #fbe6e9;
+
+  --success: var(--verdict-green);
+  --success-soft: #e3f4ed;
+  --warning: var(--amber);
+  --warning-soft: #fbf0dc;
+  --danger: var(--crimson);
+  --danger-soft: #fbe6e9;
+  --info: var(--cobalt);
+  --info-soft: #e8ecfd;
+
+  --code-bg: #f0f2f6;
+  --focus-ring: 0 0 0 3px rgba(47, 75, 216, 0.35);
+
+  --shadow-1: 0 1px 2px rgba(27, 34, 51, 0.06);
+  --shadow-2: 0 6px 24px -8px rgba(27, 34, 51, 0.18);
+  --shadow-3: 0 18px 48px -16px rgba(27, 34, 51, 0.28);
+
+  /* Type */
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.75rem;
+  --text-2xl: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
+  --text-display: clamp(2.4rem, 1.4rem + 4.2vw, 4.25rem);
+
+  /* Space (4px grid) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  /* Radius hierarchy: controls < panels < pills */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --container: 1200px;
+  --container-wide: 1440px;
+  --nav-height: 60px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 160ms;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0e1320;
+  --surface: #151b2b;
+  --surface-2: #1c2337;
+  --surface-3: #252e46;
+  --text: #e6e9f2;
+  --text-muted: #a3abc0;
+  --text-faint: #737d96;
+  --border: #283149;
+  --border-strong: #37425f;
+
+  --accent: #7c93ff;
+  --accent-hover: #98a9ff;
+  --accent-soft: #232c52;
+  --accent-text: #0e1320;
+
+  --easy: #45c79a;
+  --easy-soft: #143229;
+  --medium: #f0b251;
+  --medium-soft: #3a2c12;
+  --hard: #f2778a;
+  --hard-soft: #3d1a22;
+
+  --success: #45c79a;
+  --success-soft: #143229;
+  --warning: #f0b251;
+  --warning-soft: #3a2c12;
+  --danger: #f2778a;
+  --danger-soft: #3d1a22;
+  --info: #7c93ff;
+  --info-soft: #232c52;
+
+  --code-bg: #10162a;
+  --focus-ring: 0 0 0 3px rgba(124, 147, 255, 0.45);
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 8px 28px -10px rgba(0, 0, 0, 0.6);
+  --shadow-3: 0 20px 50px -18px rgba(0, 0, 0, 0.75);
+}

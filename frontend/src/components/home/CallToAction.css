@@ -1,0 +1,38 @@
+.cta {
+  padding-block: 0 var(--space-8);
+}
+
+.cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+
+.cta-inner > div:first-child {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 620px;
+  padding: var(--space-6) 0;
+  border-top: 2px solid var(--text);
+}
+
+.cta h2 {
+  font-size: var(--text-xl);
+  letter-spacing: -0.025em;
+}
+
+.cta p {
+  color: var(--text-muted);
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (max-width: 430px) {
+  .cta-actions .btn { flex: 1 1 100%; }
+}

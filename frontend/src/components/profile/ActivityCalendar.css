@@ -1,0 +1,71 @@
+.activity {
+  margin: 0;
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.activity-scroll {
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+}
+
+.activity-grid {
+  display: grid;
+  gap: 4px;
+  width: max-content;
+}
+
+.activity-months {
+  display: grid;
+  grid-template-columns: repeat(var(--weeks), 12px);
+  column-gap: 3px;
+  font-size: 0.68rem;
+  color: var(--text-faint);
+  height: 14px;
+}
+
+.activity-months span {
+  white-space: nowrap;
+}
+
+.activity-cells {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 3px;
+}
+
+.activity-week {
+  display: grid;
+  grid-template-rows: repeat(7, 12px);
+  gap: 3px;
+}
+
+.activity-cell {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--surface-3);
+}
+
+.activity-cell.is-future { background: transparent; }
+.activity-cell.l1 { background: color-mix(in srgb, var(--success) 30%, var(--surface-3)); }
+.activity-cell.l2 { background: color-mix(in srgb, var(--success) 55%, var(--surface-3)); }
+.activity-cell.l3 { background: color-mix(in srgb, var(--success) 78%, var(--surface-3)); }
+.activity-cell.l4 { background: var(--success); }
+
+.activity-legend {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.activity-scale {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}

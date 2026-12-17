@@ -1,0 +1,27 @@
+.submission-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.submission-detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.submission-detail-head h1 {
+  font-size: var(--text-2xl);
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-1);
+}
+
+.submission-source {
+  margin: 0;
+  border: 0;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  max-height: 640px;
+  overflow: auto;
+}

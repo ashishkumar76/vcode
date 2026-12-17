@@ -1,0 +1,159 @@
+.problem-table-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.problem-table th {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.problem-table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  font-size: var(--text-sm);
+  vertical-align: middle;
+}
+
+.problem-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.problem-table tbody tr:hover td {
+  background: color-mix(in srgb, var(--surface-2) 55%, transparent);
+}
+
+.col-status {
+  width: 44px;
+  padding-right: 0 !important;
+}
+
+.col-title a {
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.col-title a:hover {
+  color: var(--accent);
+}
+
+.problem-id {
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.col-topic {
+  color: var(--text-muted);
+}
+
+.col-num {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.status-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--border-strong);
+}
+
+.status-mark.is-solved {
+  border: 0;
+  background: var(--success);
+  color: #fff;
+}
+
+[data-theme="dark"] .status-mark.is-solved {
+  color: var(--bg);
+}
+
+.status-mark.is-attempted {
+  border: 2px solid var(--warning);
+  border-style: solid;
+}
+
+@media (max-width: 1024px) {
+  .problem-table .col-tags {
+    display: none;
+  }
+}
+
+/* Card layout on phones: each row becomes a compact card. */
+@media (max-width: 640px) {
+  .problem-table-wrap {
+    border: 0;
+    background: transparent;
+    border-radius: 0;
+  }
+
+  .problem-table thead {
+    display: none;
+  }
+
+  .problem-table,
+  .problem-table tbody {
+    display: block;
+  }
+
+  .problem-table tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "status title difficulty"
+      "status topic acceptance";
+    column-gap: var(--space-3);
+    row-gap: 2px;
+    padding: var(--space-3) var(--space-4);
+    margin-bottom: var(--space-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+
+  .problem-table tr:not(:has(.col-status)) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title difficulty"
+      "topic acceptance";
+  }
+
+  .problem-table td {
+    padding: 0;
+    border: 0;
+  }
+
+  .problem-table tbody tr:hover td {
+    background: transparent;
+  }
+
+  .problem-table .col-status { grid-area: status; align-self: center; width: auto; }
+  .problem-table .col-title { grid-area: title; }
+  .problem-table .col-topic { grid-area: topic; font-size: var(--text-xs); }
+  .problem-table .col-difficulty { grid-area: difficulty; justify-self: end; }
+  .problem-table .col-num { grid-area: acceptance; font-size: var(--text-xs); }
+
+  .problem-table .col-num::before {
+    content: attr(data-label) " ";
+  }
+}

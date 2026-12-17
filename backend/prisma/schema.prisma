@@ -1,0 +1,198 @@
+// VCode Prisma schema (Prisma ORM 7.8, PostgreSQL via @prisma/adapter-pg)
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum SubmissionStatus {
+  SUBMITTED
+  RUNNING
+  ACCEPTED
+  WRONG_ANSWER
+  TIME_LIMIT_EXCEEDED
+  MEMORY_LIMIT_EXCEEDED
+  COMPILATION_ERROR
+  RUNTIME_ERROR
+  INTERNAL_ERROR
+}
+
+// RUN    = "Run Code" with custom stdin. Never counted in history or statistics.
+// SUBMIT = "Submit Solution" judged against every configured test case.
+enum SubmissionKind {
+  RUN
+  SUBMIT
+}
+
+model User {
+  id           Int    @id @default(autoincrement())
+  name         String
+  email        String @unique
+  passwordHash String
+
+  role     Role    @default(USER)
+  isActive Boolean @default(true)
+
+  submissions       Submission[]
+  discussions       Discussion[]
+  discussionReplies DiscussionReply[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+}
+
+model Problem {
+  id   Int    @id @default(autoincrement())
+  slug String @unique
+
+  title      String
+  difficulty String
+  topic      String
+
+  description String? @db.Text
+  examples    Json?
+  constraints String? @db.Text
+  hints       String? @db.Text
+
+  tags String[] @default([])
+
+  // Per-problem execution limits passed to Judge0.
+  timeLimitMs   Int @default(2000)
+  memoryLimitKb Int @default(128000)
+
+  submissions Submission[]
+  testCases   ProblemTestCase[]
+  discussions Discussion[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@index([difficulty])
+  @@index([topic])
+}
+
+model Submission {
+  id Int @id @default(autoincrement())
+
+  userId    Int
+  problemId Int
+
+  kind SubmissionKind @default(SUBMIT)
+
+  language   String
+  sourceCode String @db.Text
+
+  status SubmissionStatus @default(SUBMITTED)
+
+  // Judge0 token for RUN executions (SUBMIT uses one token per test result).
+  judgeToken    String? @unique
+  compileOutput String? @db.Text
+
+  testResults SubmissionTestResult[]
+
+  runtimeMs Int?
+  memoryKb  Int?
+  stdout    String? @db.Text
+  stderr    String? @db.Text
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Restrict)
+  problem Problem @relation(fields: [problemId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([problemId, createdAt])
+  @@index([status])
+  @@index([userId, kind, createdAt])
+  @@index([userId, problemId, kind, status])
+}
+
+model ProblemTestCase {
+  id        Int @id @default(autoincrement())
+  problemId Int
+
+  input          String @db.Text
+  expectedOutput String @db.Text
+
+  isHidden Boolean @default(false)
+  order    Int     @default(0)
+
+  problem Problem                @relation(fields: [problemId], references: [id], onDelete: Cascade)
+  results SubmissionTestResult[]
+
+  createdAt DateTime @default(now())
+
+  @@unique([problemId, order])
+  @@index([problemId, isHidden])
+}
+
+model SubmissionTestResult {
+  id           Int @id @default(autoincrement())
+  submissionId Int
+  testCaseId   Int
+
+  judgeToken String?          @unique
+  status     SubmissionStatus @default(RUNNING)
+
+  stdout        String? @db.Text
+  stderr        String? @db.Text
+  compileOutput String? @db.Text
+
+  runtimeMs Int?
+  memoryKb  Int?
+
+  submission Submission      @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  testCase   ProblemTestCase @relation(fields: [testCaseId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+
+  @@unique([submissionId, testCaseId])
+  @@index([submissionId, status])
+}
+
+model Discussion {
+  id Int @id @default(autoincrement())
+
+  title   String
+  content String @db.Text
+
+  authorId  Int
+  problemId Int?
+
+  author  User              @relation(fields: [authorId], references: [id], onDelete: Restrict)
+  problem Problem?          @relation(fields: [problemId], references: [id], onDelete: SetNull)
+  replies DiscussionReply[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@index([createdAt])
+  @@index([problemId, createdAt])
+  @@index([authorId])
+}
+
+model DiscussionReply {
+  id Int @id @default(autoincrement())
+
+  discussionId Int
+  authorId     Int
+  content      String @db.Text
+
+  discussion Discussion @relation(fields: [discussionId], references: [id], onDelete: Cascade)
+  author     User       @relation(fields: [authorId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@index([discussionId, createdAt])
+  @@index([authorId])
+}
